@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rack Status Dashboard</title>
-    <link rel="stylesheet" href="index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>TCF MP Dashboard</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="">
     <div class="app-container">
         <!-- Top Bar -->
         <header class="top-bar">
@@ -37,66 +41,158 @@
                 <button class="nav-item add-btn"><i class="fa-solid fa-plus"></i></button>
                 <button class="nav-item"><i class="fa-solid fa-house"></i></button>
                 <button class="nav-item"><i class="fa-solid fa-rotate"></i></button>
-                <button class="nav-item active"><i class="fa-solid fa-chart-simple"></i></button>
+                <!-- Active button triggers Home View -->
+                <button class="nav-item active" id="sidebar-home-btn" title="Home Hub"><i
+                        class="fa-solid fa-chart-simple"></i></button>
                 <button class="nav-item"><i class="fa-solid fa-bars-progress"></i></button>
                 <button class="nav-item"><i class="fa-solid fa-circle-question"></i></button>
                 <button class="nav-item"><i class="fa-solid fa-user-group"></i></button>
             </nav>
 
-            <!-- Dashboard Content -->
+            <!-- Dashboard Content Area -->
             <main class="content-area">
-                <div class="mockup-controls">
-                    <div class="control-group">
+
+                <!-- View: Home Navigation Hub -->
+                <section id="view-home" class="view-section active">
+                    <div class="home-header">
+                        <h2>TCF MP Navigation Hub</h2>
+                    </div>
+                    <div class="nav-grid">
+                        <button class="nav-card" data-view="edu-mp">
+                            <i class="fa-solid fa-boxes-packing nav-icon"></i>
+                            <div class="nav-title">EDU MP Dashboard</div>
+                        </button>
+                        <button class="nav-card" data-view="edu-pof">
+                            <i class="fa-solid fa-gears nav-icon"></i>
+                            <div class="nav-title">EDU POF Dashboard</div>
+                        </button>
+                        <button class="nav-card" data-view="box-mp">
+                            <i class="fa-solid fa-boxes-packing nav-icon"></i>
+                            <div class="nav-title">BOX MP Dashboard</div>
+                        </button>
+                        <button class="nav-card" data-view="box-pof">
+                            <i class="fa-solid fa-gears nav-icon"></i>
+                            <div class="nav-title">BOX POF Dashboard</div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- View: EDU MP Dashboard -->
+                <section id="view-edu-mp" class="view-section hidden flex-column">
+                    <div class="dashboard-header">
+                        <img src="" alt="" class="back-btn-placeholder">
+                        <button class="back-btn" title="Back to Hub"><i class="fa-solid fa-arrow-left"></i> EDU MP
+                            Dashboard</button>
+                    </div>
+                    <div class="dashboard-grid grid-2x2 scale-to-fit" id="edu-mp-container"></div>
+                </section>
+
+                <!-- View: EDU POF Dashboard -->
+                <section id="view-edu-pof" class="view-section hidden flex-column">
+                    <div class="dashboard-header">
+                        <button class="back-btn" title="Back to Hub"><i class="fa-solid fa-arrow-left"></i> EDU POF
+                            Dashboard</button>
+                    </div>
+                    <div class="dashboard-grid grid-groups scale-to-fit" id="edu-pof-container"></div>
+                </section>
+
+                <!-- View: BOX MP Dashboard -->
+                <section id="view-box-mp" class="view-section hidden flex-column scrollable">
+                    <div class="dashboard-header">
+                        <button class="back-btn" title="Back to Hub"><i class="fa-solid fa-arrow-left"></i> BOX MP
+                            Dashboard</button>
+                    </div>
+                    <div class="dashboard-groups" id="box-mp-container"></div>
+                </section>
+
+                <!-- View: BOX POF Dashboard -->
+                <section id="view-box-pof" class="view-section hidden flex-column scrollable">
+                    <div class="dashboard-header">
+                        <button class="back-btn" title="Back to Hub"><i class="fa-solid fa-arrow-left"></i> BOX POF
+                            Dashboard</button>
+                    </div>
+                    <div class="dashboard-groups" id="box-pof-container"></div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Fixed Bottom Bar for Sim Controls -->
+        <footer id="sim-controls" class="sim-footer hidden">
+            <div class="sim-panel">
+                <div class="sim-left flex-row">
+                    <div class="sim-group role-group">
                         <label>User Role:</label>
-                        <select id="roleSelect">
+                        <select id="roleSelect" class="styled-select">
                             <option value="normal">Normal User</option>
                             <option value="high">High User (Admin)</option>
                         </select>
                     </div>
-                    <div class="control-group" id="interlockControlGroup"
-                        style="display: none; border-left: 1px solid #ccc; padding-left: 16px;">
-                        <label>Interlock Normal User:</label>
-                        <input type="checkbox" id="interlockToggle" checked>
+
+                    <div class="sim-group group-select-wrapper hidden" id="group-select-group">
+                        <label>Control Group:</label>
+                        <select id="groupSelect" class="styled-select">
+                            <option value="all">All Groups</option>
+                        </select>
                     </div>
-                    <div class="control-group" id="simulationControlGroup">
-                        <label>Robot Simulation:</label>
-                        <button id="simNextMoveBtn" class="action-btn btn-toggle" style="margin: 0;"><i
-                                class="fa-solid fa-forward-step"></i> Move Next Station</button>
+
+                    <div class="sim-group admin-only" id="interlock-toggle-group">
+                        <label>Normal User Interlock:</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="interlockToggle" checked>
+                            <span class="slider"></span>
+                        </label>
                     </div>
                 </div>
 
-                <div class="dashboard-header"
-                    style="display: flex; justify-content: space-between; align-items: center;">
-                    <h2>Rack Status Dashboard</h2>
-                    <button id="masterViewToggle" class="action-btn btn-set"
-                        style="max-width: 220px; font-weight: normal;"><i class="fa-solid fa-eye-slash"></i> Hide Master
-                        View</button>
+                <div class="sim-center flex-row">
+                    <button id="btn-emptying" class="action-btn btn-warning hidden">
+                        <i class="fa-solid fa-arrow-down-up-across-line"></i> Emptying Trolley
+                    </button>
+                    <button id="btn-move-robot" class="action-btn btn-primary">
+                        <i class="fa-solid fa-truck-fast"></i> Move Robot
+                    </button>
                 </div>
 
-                <div class="station-grid" id="stationGrid">
-                    <!-- Cards will be populated by JS -->
+                <div class="sim-right flex-row">
+                    <button id="btn-sim-hide" class="action-btn btn-secondary" title="Hide Sim Controls">
+                        <i class="fa-solid fa-eye-slash"></i> Hide Sim
+                    </button>
                 </div>
-            </main>
-        </div>
+            </div>
+        </footer>
     </div>
 
-    <!-- Templates -->
+    <!-- Hidden Station Card Template -->
     <template id="stationCardTemplate">
         <div class="station-card">
             <div class="station-header">
                 <h3 class="station-id"></h3>
-                <span class="robot-heading-badge"><i class="fa-solid fa-robot"></i> Heading Here</span>
+                <span class="robot-heading-badge"><i class="fa-solid fa-robot"></i> <span class="robot-label">ROBOT
+                        HERE</span></span>
             </div>
             <div class="station-status-square">
-                <span class="status-text"></span>
+                <span class="status-text">NO TROLLEY</span>
             </div>
-            <div class="station-actions">
-                <!-- Action buttons populated dynamically -->
+            <div class="station-actions normal-actions">
+                <button class="action-btn btn-toggle toggle-btn-normal"><i class="fa-solid fa-rotate"></i> Toggle
+                    Status</button>
+            </div>
+            <div class="station-actions admin-actions hidden">
+                <button class="action-btn btn-set admin-set-no" data-status="0">No</button>
+                <button class="action-btn btn-set admin-set-empty" data-status="1">Empty</button>
+                <button class="action-btn btn-set admin-set-full" data-status="2">Full</button>
+                <button class="action-btn btn-set admin-set-highlight hidden" title="Set Highlight"><i
+                        class="fa-solid fa-location-crosshairs"></i></button>
             </div>
         </div>
     </template>
 
-    <script src="app.js"></script>
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/edu_mp.js"></script>
+    <script src="js/edu_pof.js"></script>
+    <script src="js/box_mp.js"></script>
+    <script src="js/box_pof.js"></script>
 </body>
 
 </html>
