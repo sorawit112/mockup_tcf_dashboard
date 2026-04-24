@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rack Status Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <span class="version-badge">v1.4.0</span>
+            </div>
+            <div class="top-bar-center">
+                <div class="brand-logo">
+                    <span class="b-icon">B</span>
+                    <span class="brand-text">BOTSYNC</span>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <button class="header-btn">GO TO SYNCOS FMS</button>
+                <div class="syncos-brand">
+                    <strong>syncOS™</strong> <span class="fw-light">Integrator</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Sidebar Navigation (Mockup) -->
+            <nav class="sidebar">
+                <button class="nav-item add-btn"><i class="fa-solid fa-plus"></i></button>
+                <button class="nav-item"><i class="fa-solid fa-house"></i></button>
+                <button class="nav-item"><i class="fa-solid fa-rotate"></i></button>
+                <button class="nav-item active"><i class="fa-solid fa-chart-simple"></i></button>
+                <button class="nav-item"><i class="fa-solid fa-bars-progress"></i></button>
+                <button class="nav-item"><i class="fa-solid fa-circle-question"></i></button>
+                <button class="nav-item"><i class="fa-solid fa-user-group"></i></button>
+            </nav>
+
+            <!-- Dashboard Content -->
+            <main class="content-area">
+                <div class="mockup-controls">
+                    <div class="control-group">
+                        <label>User Role:</label>
+                        <select id="roleSelect">
+                            <option value="normal">Normal User</option>
+                            <option value="high">High User (Admin)</option>
+                        </select>
+                    </div>
+                    <div class="control-group" id="interlockControlGroup"
+                        style="display: none; border-left: 1px solid #ccc; padding-left: 16px;">
+                        <label>Interlock Normal User:</label>
+                        <input type="checkbox" id="interlockToggle" checked>
+                    </div>
+                    <div class="control-group" id="simulationControlGroup">
+                        <label>Robot Simulation:</label>
+                        <button id="simNextMoveBtn" class="action-btn btn-toggle" style="margin: 0;"><i
+                                class="fa-solid fa-forward-step"></i> Move Next Station</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-header"
+                    style="display: flex; justify-content: space-between; align-items: center;">
+                    <h2>Rack Status Dashboard</h2>
+                    <button id="masterViewToggle" class="action-btn btn-set"
+                        style="max-width: 220px; font-weight: normal;"><i class="fa-solid fa-eye-slash"></i> Hide Master
+                        View</button>
+                </div>
+
+                <div class="station-grid" id="stationGrid">
+                    <!-- Cards will be populated by JS -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Templates -->
+    <template id="stationCardTemplate">
+        <div class="station-card">
+            <div class="station-header">
+                <h3 class="station-id"></h3>
+                <span class="robot-heading-badge"><i class="fa-solid fa-robot"></i> Heading Here</span>
+            </div>
+            <div class="station-status-square">
+                <span class="status-text"></span>
+            </div>
+            <div class="station-actions">
+                <!-- Action buttons populated dynamically -->
+            </div>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
