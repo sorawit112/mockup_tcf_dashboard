@@ -447,21 +447,17 @@ body {
     box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.3);
     transition: background-color 0.3s, color 0.3s;
     margin-bottom: 8px;
+    background-color: #e6f4ea; /* Light Green */
+    color: #000000; /* Black text */
 }
 
 .station-status-square.state-no-trolley {
-    background-color: var(--status-no-trolley);
-    color: var(--text-muted);
 }
 
 .station-status-square.state-empty {
-    background-color: var(--status-empty);
-    color: #856100;
 }
 
 .station-status-square.state-full {
-    background-color: var(--status-full);
-    color: white;
 }
 
 .status-text {

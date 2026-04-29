@@ -7,7 +7,8 @@ const eduMpState = {
         'MP 4': { id: 'MP 4', status: 1 }
     },
     sequence: ['MP 2', 'MP 3', 'MP 4', 'MP 1'],
-    currentHighlightIdx: 0 // Points to 'MP 2'
+    currentHighlightIdx: 0, // Points to 'MP 2'
+    refillPointerIdx: 0 // Ext 1 updating pointer
 };
 
 const eduMpContainer = document.getElementById('edu-mp-container');
@@ -29,6 +30,9 @@ function renderEduMp() {
     renderOrder.forEach(id => {
         const station = eduMpState.stations[id];
         const isHighlighted = (eduMpState.sequence[eduMpState.currentHighlightIdx] === id);
+        
+        station.showRefill = true;
+        station.isRefillPointer = (eduMpState.sequence[eduMpState.refillPointerIdx] === id);
         
         window.appUtils.renderStationCard(station, isHighlighted, eduMpContainer, {
             evaluateNormalPermission: (st, isHL) => {
@@ -94,6 +98,26 @@ document.addEventListener('roleChanged', () => {
 document.getElementById('btn-move-robot').addEventListener('click', () => {
     if (appState.currentView === 'edu-mp') {
         triggerEduMpMove();
+    }
+});
+
+document.getElementById('btn-sim-ext1').addEventListener('click', () => {
+    if (appState.currentView === 'edu-mp') {
+        const currentId = eduMpState.sequence[eduMpState.refillPointerIdx];
+        const currentStation = eduMpState.stations[currentId];
+        
+        // update only empty (1) -> full (2)
+        if (currentStation.status !== 1) {
+            alert("Cannot Refill: Trolley is not empty.");
+            return;
+        }
+
+        currentStation.status = 2; 
+        
+        // then pointer will move to next station
+        eduMpState.refillPointerIdx = (eduMpState.refillPointerIdx + 1) % eduMpState.sequence.length;
+        
+        renderEduMp();
     }
 });
 

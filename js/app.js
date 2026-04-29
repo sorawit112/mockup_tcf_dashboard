@@ -19,6 +19,7 @@ const btnSimHide = document.getElementById('btn-sim-hide');
 const simControls = document.getElementById('sim-controls');
 const btnMoveRobot = document.getElementById('btn-move-robot');
 const btnEmptying = document.getElementById('btn-emptying');
+const btnSimExt1 = document.getElementById('btn-sim-ext1');
 
 // Navigation Logic
 function switchView(viewId) {
@@ -44,6 +45,12 @@ function switchView(viewId) {
             btnEmptying.classList.remove('hidden');
         } else {
             btnEmptying.classList.add('hidden');
+        }
+
+        if (viewId === 'edu-mp') {
+            if (btnSimExt1) btnSimExt1.classList.remove('hidden');
+        } else {
+            if (btnSimExt1) btnSimExt1.classList.add('hidden');
         }
 
         // Manage Group Select Dropdown
@@ -131,9 +138,16 @@ function renderStationCard(stationData, isHighlighted, container, callbacks) {
     // Station Info
     clone.querySelector('.station-id').textContent = stationData.id;
 
-    // Highlight
-    if (isHighlighted) {
-        cardEl.classList.add('active-destination');
+    // Highlight (Robot Pointer Text)
+    const robotVal = clone.querySelector('.robot-val');
+    if (robotVal) {
+        if (isHighlighted) {
+            robotVal.textContent = 'True';
+            robotVal.style.color = '#28a745';
+        } else {
+            robotVal.textContent = 'False';
+            robotVal.style.color = '#dc3545';
+        }
     }
 
     // Status Area
@@ -141,6 +155,20 @@ function renderStationCard(stationData, isHighlighted, container, callbacks) {
     const statusText = clone.querySelector('.status-text');
     statusSquare.classList.add(STATUS_COLORS[stationData.status]);
     statusText.textContent = STATUS_TEXTS[stationData.status];
+
+    // Refill Pointer Area
+    if (stationData.showRefill) {
+        const refillEl = clone.querySelector('.station-refill-pointer');
+        const refillVal = clone.querySelector('.refill-val');
+        refillEl.style.display = 'block';
+        if (stationData.isRefillPointer) {
+            refillVal.textContent = 'True';
+            refillVal.style.color = '#28a745';
+        } else {
+            refillVal.textContent = 'False';
+            refillVal.style.color = '#dc3545';
+        }
+    }
 
     // Actions UI Mode
     const normalActions = clone.querySelector('.normal-actions');

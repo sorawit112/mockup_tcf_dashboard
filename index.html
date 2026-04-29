@@ -148,6 +148,9 @@
                     <button id="btn-emptying" class="action-btn btn-warning hidden">
                         <i class="fa-solid fa-arrow-down-up-across-line"></i> Emptying Trolley
                     </button>
+                    <button id="btn-sim-ext1" class="action-btn btn-info hidden">
+                        <i class="fa-solid fa-hand-pointer"></i> Sim Ext 1
+                    </button>
                     <button id="btn-move-robot" class="action-btn btn-primary">
                         <i class="fa-solid fa-truck-fast"></i> Move Robot
                     </button>
@@ -167,12 +170,12 @@
         <div class="station-card">
             <div class="station-header">
                 <h3 class="station-id"></h3>
-                <span class="robot-heading-badge"><i class="fa-solid fa-robot"></i> <span class="robot-label">ROBOT
-                        HERE</span></span>
             </div>
             <div class="station-status-square">
                 <span class="status-text">NO TROLLEY</span>
             </div>
+            <div class="station-robot-pointer" style="text-align: center; font-weight: bold; margin-top: 5px;">Robot: <span class="robot-val">False</span></div>
+            <div class="station-refill-pointer" style="text-align: center; font-weight: bold; margin-top: 5px; display: none;">Refill: <span class="refill-val">False</span></div>
             <div class="station-actions normal-actions">
                 <button class="action-btn btn-toggle toggle-btn-normal"><i class="fa-solid fa-rotate"></i> Toggle
                     Status</button>
